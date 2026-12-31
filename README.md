@@ -49,6 +49,14 @@ import { Button } from '@starter-solutions/vue-ui/base/button'
 import { ThemeSwitch } from '@starter-solutions/vue-ui/custom/theme-switch'
 ```
 
+Use `Notice` for colored status messages. It takes a `tone` (`info`, `success`, `warning` or `danger`) and the `AlertTitle` and `AlertDescription` parts. It has `role="status"` by default and `role="alert"` for `danger`; pass `role` to change it:
+
+```vue
+<Notice tone="warning">
+    <AlertDescription>The payment is disputed.</AlertDescription>
+</Notice>
+```
+
 For a flash-free initial theme, initialize it before mounting the Vue app:
 
 ```ts
