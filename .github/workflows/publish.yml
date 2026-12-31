@@ -39,6 +39,10 @@ jobs:
                   registry-url: https://registry.npmjs.org
                   package-manager-cache: false
 
+            # Trusted publishing needs npm 11.5.1 or newer.
+            - name: Update npm
+              run: npm install --global npm@11
+
             - name: Install dependencies
               run: npm ci
 
@@ -72,9 +76,7 @@ jobs:
 
             - name: Publish package
               if: github.event_name != 'pull_request' && steps.version.outputs.exists == 'false'
-              run: npm publish --access public --provenance
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+              run: npm publish --access public
 
             - name: Create tag and GitHub Release
               if: github.event_name != 'pull_request'

@@ -93,9 +93,9 @@ workflow validates the package and checks npm before publishing, so reruns are
 safe. A new version is published with provenance, tagged as `v<version>`, and
 gets a GitHub Release with generated notes.
 
-Add the same granular npm access token used by the other Starter Solutions npm
-workflows as the `NPM_TOKEN` repository secret. The token's npm user must have
-permission to publish packages in the `@starter-solutions` scope.
+The workflow publishes through npm trusted publishing, so it needs no npm token.
+The package's settings on npmjs.com name this repository and `publish.yml` as
+its trusted publisher. npm adds the provenance statement automatically.
 
 ## License
 
