@@ -57,6 +57,28 @@ Use `Notice` for colored status messages. It takes a `tone` (`info`, `success`, 
 </Notice>
 ```
 
+`DescriptionList` and `DescriptionItem` show label and value pairs, with the label muted on the left and the value on the right. Pass `divided` for lines between the rows, `hint` for a line under the label and `value-class` to style the value:
+
+```vue
+<DescriptionList>
+    <DescriptionItem label="Total" value-class="tabular-nums">58,00 €</DescriptionItem>
+</DescriptionList>
+```
+
+`StatGroup` and `StatTile` show key figures as tiles in a valid description list:
+
+```vue
+<StatGroup>
+    <StatTile label="Tickets sold" :value="10" />
+</StatGroup>
+```
+
+`ColorField` pairs a color swatch with a hex input and a reset button. `null` means no color of its own, and the swatch then shows `fallback`:
+
+```vue
+<ColorField id="primary" v-model="primary" fallback="#0b3d91" label="Primary color" reset-label="Reset" />
+```
+
 For a flash-free initial theme, initialize it before mounting the Vue app:
 
 ```ts
